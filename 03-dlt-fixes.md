@@ -1,0 +1,7 @@
+# Доработки DLT в ноде VIZ
+
+После перехода на DLT доработаны подключение к пирам, догоняющая синхронизация, импорт снапшотов и обслуживание истории блоков. [Обзор синхронизации](https://docs.viz.cx/p2p/sync-scenarios).
+
+- **Подключение к узлам.** Seed-узлы и доверенные источники снапшотов могут задаваться DNS-именами. Исправлены самоподключения и повторные попытки соединения. [Разрешение DNS-имён](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/156), [обработка соединений](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/134).
+- **Синхронизация.** Нода может запросить применённый участок обратимой истории и конкурирующую вершину на той же высоте. Пиры сверяют состояние цепи и доставляют сертификаты кворума. Введены ограничения на обработку сетевого запроса. [Обмен историей](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/277), [запрос соседней вершины](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/278), [сверка состояния](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/295), [ограничения](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/320).
+- **Снапшоты и история.** Усилена проверка полноты импорта и высоты снапшота. Заголовок блока читается без распаковки всего блока. При ротации DLT блоки и смещения индекса обрабатываются потоком. [Проверка импорта](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/187), [проверка высоты](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/220), [чтение заголовка](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/286), [ротация](https://github.com/VIZ-Blockchain/viz-cpp-node/pull/305).
